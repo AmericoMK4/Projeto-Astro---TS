@@ -1104,6 +1104,7 @@ GameObject:
   - component: {fileID: 623019349}
   - component: {fileID: 623019348}
   - component: {fileID: 623019350}
+  - component: {fileID: 623019351}
   m_Layer: 0
   m_Name: FestaVideoPlayer
   m_TagString: Untagged
@@ -1259,6 +1260,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &623019351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623019347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa4ee0cdb0d406f46b93eb76ce207dd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LuzesPisca
+  luzes:
+  - {fileID: 444562664}
+  - {fileID: 1896742138}
+  - {fileID: 282325974}
+  sensibilidade: 5
 --- !u!1 &729287666
 GameObject:
   m_ObjectHideFlags: 0
