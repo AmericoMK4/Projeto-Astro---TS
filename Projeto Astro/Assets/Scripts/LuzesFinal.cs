@@ -19,6 +19,9 @@ public class LuzesFinal : MonoBehaviour
     private float proximaBatida;
     private int luzDoPulso;
     private float fimDoPulso;
+    private float mediaDoGrave;
+    private bool ultimoFoiPulso;
+    private bool tocandoAntes;
 
     private void OnEnable()
     {
@@ -57,6 +60,9 @@ public class LuzesFinal : MonoBehaviour
         prontaParaBatida = true;
         proximaBatida = 0f;
         luzDoPulso = -1;
+        mediaDoGrave = 0f;
+        ultimoFoiPulso = false;
+        tocandoAntes = false;
     }
 
     private void Update()
@@ -77,15 +83,28 @@ public class LuzesFinal : MonoBehaviour
         float agora = Time.unscaledTime;
 
         // O grave precisa baixar antes de contar a próxima batida.
-        if (nivel < 0.2f)
+        if (!tocandoAntes)
+        {
+            SortearAcao(agora);
+            tocandoAntes = true;
+        }
+
+        // Compara o grave atual com o grave do último trecho da música.
+        float limiarBatida = Mathf.Max(0.12f, mediaDoGrave * 1.30f);
+        float limiarRearme = Mathf.Max(0.08f, mediaDoGrave * 1.05f);
+
+        if (nivel <= limiarRearme)
             prontaParaBatida = true;
 
-        if (prontaParaBatida && nivel >= 0.5f && agora >= proximaBatida)
+        if (prontaParaBatida && nivel >= limiarBatida && agora >= proximaBatida)
         {
             SortearAcao(agora);
             prontaParaBatida = false;
             proximaBatida = agora + 0.35f;
         }
+
+        float peso = 1f - Mathf.Exp(-Time.unscaledDeltaTime / 0.4f);
+        mediaDoGrave = Mathf.Lerp(mediaDoGrave, nivel, peso);
 
         for (int i = 0; i < refletores.Count; i++)
         {
@@ -126,8 +145,34 @@ public class LuzesFinal : MonoBehaviour
         if (acesas.Count == 0 && !podeAcender)
             return;
 
+        int acao;
+
         // 0 = apagar, 1 = pulso forte, 2 = acender.
-        int acao = acesas.Count == 0 ? 2 : Random.Range(0, podeAcender ? 3 : 2);
+        if (acesas.Count == 0)
+        {
+            acao = 2;
+        }
+        else if (acesas.Count == 1 && !podeAcender)
+        {
+            acao = 1;
+        }
+        else if (ultimoFoiPulso)
+        {
+            // Depois de um pulso, a próxima batida muda quais luzes estão acesas.
+            acao = podeAcender ? 2 : 0;
+        }
+        else if (acesas.Count == 1)
+        {
+            // Com uma acesa, pode pulsar ou acender a segunda.
+            acao = Random.Range(1, 3);
+        }
+        else
+        {
+            // Com duas acesas, pode apagar uma ou pulsar.
+            acao = Random.Range(0, 2);
+        }
+
+        ultimoFoiPulso = acao == 1;
 
         if (acao == 2)
         {
