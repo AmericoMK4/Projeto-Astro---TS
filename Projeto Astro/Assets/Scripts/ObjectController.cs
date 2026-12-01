@@ -4,14 +4,9 @@ public class ObjectController : MonoBehaviour
 {
     [SerializeField] private GameObject avisoInteragir;
     [SerializeField] private Light[] luzes;
-
-    [SerializeField]
-    private Color[] cores =
-    {
-        Color.magenta,
-        Color.cyan,
-        new Color(0.45f, 0.20f, 1f)
-    };
+    [SerializeField] private AudioSource fonteMusica;
+    [SerializeField] private AudioClip[] musicas;
+    [SerializeField] private Color[] cores = {  Color.magenta,  Color.cyan,   new Color(0.45f, 0.20f, 1f) };
 
     private Material skyboxOriginal;
     private Material skyboxDaCena;
@@ -45,6 +40,7 @@ public class ObjectController : MonoBehaviour
 
     public void OnPointerClick()
     {
+        TrocarMusica();
         if (cores == null || cores.Length == 0)
             return;
 
@@ -59,12 +55,30 @@ public class ObjectController : MonoBehaviour
 
         if (skyboxDaCena != null)
         {
-            // Aplica uma tonalidade suave para preservar os detalhes do vídeo.
+            // Aplica uma tonalidade suave para preservar os detalhes do vï¿½deo.
             Color tonalidade = Color.Lerp(Color.gray, cor, 0.45f);
             skyboxDaCena.SetColor("_Tint", tonalidade);
         }
     }
+private void TrocarMusica()
+{
+    if (fonteMusica == null || musicas == null || musicas.Length == 0)
+        return;
 
+    int atual = System.Array.IndexOf(musicas, fonteMusica.clip);
+
+    for (int passo = 1; passo <= musicas.Length; passo++)
+    {
+        AudioClip faixa = musicas[(atual + passo) % musicas.Length];
+
+        if (faixa == null || faixa == fonteMusica.clip)
+            continue;
+
+        fonteMusica.clip = faixa;
+        fonteMusica.Play();
+        return;
+    }
+}
     private void OnDisable()
     {
         if (avisoInteragir != null)

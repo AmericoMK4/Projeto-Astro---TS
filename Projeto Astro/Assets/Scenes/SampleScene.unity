@@ -1535,11 +1535,13 @@ MonoBehaviour:
   - {fileID: 282325974}
   - {fileID: 1896742138}
   - {fileID: 305443003}
+  fonteMusica: {fileID: 623019350}
+  musicas:
+  - {fileID: 8300000, guid: 74ddeaeba271f0544807afd8ed4c8081, type: 3}
+  - {fileID: 8300000, guid: cb593c23d0f2f974286836cc166ebe3c, type: 3}
   cores:
-  - {r: 1, g: 0, b: 0, a: 1}
-  - {r: 0, g: 1, b: 0.06666667, a: 1}
-  - {r: 0.7294118, g: 0, b: 1, a: 1}
-  - {r: 0.0627451, g: 0.20784314, b: 1, a: 1}
+  - {r: 1, g: 0.016392907, b: 0, a: 1}
+  - {r: 0.0627451, g: 0.24705882, b: 0.85490197, a: 1}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
