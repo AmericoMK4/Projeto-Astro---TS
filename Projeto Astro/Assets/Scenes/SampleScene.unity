@@ -353,7 +353,7 @@ Transform:
   m_GameObject: {fileID: 282325972}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6023879, y: 0.053509407, z: 0.18676575, w: 0.77419907}
-  m_LocalPosition: {x: 67.7, y: 20.3, z: -46.9}
+  m_LocalPosition: {x: 69.1, y: 17, z: -47.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1269,14 +1269,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 623019347}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa4ee0cdb0d406f46b93eb76ce207dd2, type: 3}
+  m_Script: {fileID: 11500000, guid: 46c5bff26550c174b86d1154698fbbc1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LuzesPisca
+  m_EditorClassIdentifier: Assembly-CSharp::LuzesFinal
   luzes:
-  - {fileID: 444562664}
   - {fileID: 1896742138}
   - {fileID: 282325974}
+  - {fileID: 444562664}
   sensibilidade: 5
+  forcaDoPulso: 2
 --- !u!1 &729287666
 GameObject:
   m_ObjectHideFlags: 0
@@ -1964,7 +1965,7 @@ Light:
   m_Intensity: 5000
   m_Range: 45.338478
   m_SpotAngle: 88.976265
-  m_InnerSpotAngle: 78.094826
+  m_InnerSpotAngle: 64.139915
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 0
@@ -2023,13 +2024,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1896742136}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6947913, y: 0.1712691, z: 0.15922327, w: 0.6801324}
-  m_LocalPosition: {x: 65, y: 24.7, z: -0.4}
+  m_LocalRotation: {x: 0.7045311, y: 0.121352896, z: 0.10827288, w: 0.6907869}
+  m_LocalPosition: {x: 68.76, y: 16.91, z: -0.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 117.056, y: -86.95801, z: -87.962006}
+  m_LocalEulerAnglesHint: {x: 108.72299, y: -86.037994, z: -87.112}
 --- !u!1 &1904281669
 GameObject:
   m_ObjectHideFlags: 0
