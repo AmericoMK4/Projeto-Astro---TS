@@ -6,7 +6,7 @@ public class LuzesFinal : MonoBehaviour
 {
     [SerializeField] private Light[] luzes;
     [SerializeField, Min(0f)] private float sensibilidade = 5f;
-    [SerializeField, Range(1f, 2f)] private float forcaDoPulso = 1.5f;
+    [SerializeField, Range(1f, 5f)] private float forcaDoPulso = 1.5f;
 
     private AudioSource musica;
     private readonly float[] espectro = new float[1024];
